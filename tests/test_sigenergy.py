@@ -20,6 +20,7 @@ sys.modules['homeassistant.config_entries'].ConfigEntry = object
 sys.modules['homeassistant.const'].STATE_UNKNOWN = 'unknown'
 sys.modules['homeassistant.const'].STATE_UNAVAILABLE = 'unavailable'
 sys.modules['homeassistant.core'].HomeAssistant = object
+sys.modules['homeassistant.core'].callback = lambda fn: fn
 class NotReady(Exception): pass
 sys.modules['homeassistant.exceptions'].ConfigEntryNotReady = NotReady
 er=sys.modules['homeassistant.helpers.entity_registry']
