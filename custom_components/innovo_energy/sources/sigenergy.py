@@ -8,6 +8,8 @@ from __future__ import annotations
 from datetime import timedelta
 from math import isfinite
 
+from homeassistant.core import callback
+
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_interval
@@ -89,6 +91,7 @@ class SigenergySource(Source):
     def track(self, update):
         # Read already-published HA states every 10 seconds. No device polling.
         # Refresh registry to pick up newly enabled or renamed sensors.
+        @callback
         def tick(_now):
             self._refresh()
             update()
